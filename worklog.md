@@ -149,3 +149,34 @@ Work Log:
 Stage Summary:
 - GitHub-ready README committed
 - All deliverables complete: PDF (49p) + PDF (24p) + PPTX (12 slides) + Live Portal + Deployment Kit + README
+
+---
+Task ID: MAIN-7
+Agent: main (super-z)
+Task: Generate 60-second pitch PDF showcasing hero features, uniqueness, and problem-solving
+
+Work Log:
+- Loaded pdf skill — routed to Creative Fixed-Canvas pipeline (poster style)
+- Created /home/z/my-project/scripts/pitch.html — single-page 1200×1895px poster
+- 8 sections in 60-second narrative:
+  1. Header band (saffron) with Ashoka Chakra + "60-SECOND PITCH" label
+  2. Hero — "PRAKRITIBIN" in 96px Playfair, tagline, 4-line pitch with bold key metrics
+  3. Problem strip (navy bg) — 4 stats: 11,400 TPD, 4,400 TPD food, ₹2,800 Cr cost, 1.4M t CO2
+  4. Section 01 "How it solves it" — 4-zone flow (Feed Tray, Nursery, Ramp, Frass) with icons, step numbers, output labels
+  5. Section 02 "5 Hero Features" — 5-card grid: 24-Hour Cycle, Self-Sustaining, Dual Revenue, Modular, Carbon-Negative; each with num + icon + title + desc + "wow" callout
+  6. Uniqueness row (cream bg) — 3-card "vs" comparison: vs Centralised Composting, vs Biogas, vs Global BSF products
+  7. Economics hero (navy bg) — "Per-Pod Economics" + 3 stats: ₹52K, 8 mo, 1,330% ROI
+  8. Scale callout (saffron bg) — "11,000 pods by March 2027" + 3 numbers: 1,100 TPD, ₹662 Cr, 5.5L t CO2
+  9. Footer (navy) — branding + "DEMONSTRABLE · SCALABLE · REVENUE-POSITIVE · CARBON-NEGATIVE"
+- poster_validate.py: PASS (0 errors, 0 warnings)
+- html2poster.js: rendered 1200×1895px vector PDF in 1 page
+- pdf_qa.py --poster: PASS (9 critical checks; 3 non-blocking warnings on em-dash line starts)
+- Added metadata: Title, Author (Govt of NCT of Delhi), Subject, Creator
+- Generated preview PNG (900×1422) for quick sharing
+- Output: /home/z/my-project/download/PrakritiBin_Pitch_60_Seconds.pdf (436 KB, 1 page)
+
+Stage Summary:
+- 60-second pitch PDF ready for minister briefing
+- Single-page visual poster with all hero features, uniqueness vs 3 alternatives, problem stats, economics, scale-up
+- Delhi Gov saffron-navy palette with Ashoka Chakra header
+- Both PDF and HTML source delivered (HTML editable for future iterations)
