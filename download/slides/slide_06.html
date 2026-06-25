@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PrakritiBin — Live Demonstration</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  .timeline {
+    margin-top: 30px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    padding: 0 24px;
+  }
+  .tl-line {
+    position: absolute;
+    top: 30px; left: 84px; right: 84px;
+    height: 2px; background: #FF9933;
+    z-index: 0;
+  }
+  .tl-node {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    z-index: 1;
+  }
+  .tl-circle {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #FF9933; color: #000080;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Inter', sans-serif; font-weight: 800; font-size: 14px;
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 0 0 2px #FF9933;
+    text-align: center;
+    letter-spacing: -0.02em;
+  }
+  .tl-time {
+    margin-top: 12px;
+    font-size: 12px; font-weight: 800; color: #000080;
+    text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  .tl-desc {
+    margin-top: 5px;
+    font-size: 11px; color: #5C5C7A;
+    text-align: center; line-height: 1.4;
+    max-width: 165px;
+  }
+
+  .demo-cards {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 18px; margin-top: 36px;
+  }
+  .demo-card {
+    border-radius: 10px;
+    padding: 20px 22px;
+    display: flex; align-items: center; gap: 14px;
+    min-height: 88px;
+  }
+  .demo-card .material-icons { font-size: 36px; }
+  .demo-card-1 { background: #FF9933; color: #000080; }
+  .demo-card-2 { background: #FFF8F0; color: #000080; border: 1px solid #FF9933; }
+  .demo-card-3 { background: #000080; color: #FF9933; }
+  .demo-stat {
+    font-family: 'Inter', sans-serif; font-weight: 900;
+    font-size: 20px; letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .demo-sub {
+    font-size: 12px; font-weight: 600; margin-top: 4px; opacity: 0.85;
+  }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="slide-bar-top" data-decor></div>
+
+  <div class="kicker">LIVE DEMONSTRATION · 06</div>
+  <h1 style="font-family:'Playfair Display',serif; font-weight:700; font-size:34px;
+             line-height:1.15; color:#000080; max-width:1140px; letter-spacing:-0.01em;">
+    Watch 25 kg of canteen waste become 4.5 kg of larvae + 6 kg of frass — in 7 hours.
+  </h1>
+  <p class="body-text" style="font-size:15px; margin-top:12px; max-width:1140px;">
+    Minister loads waste at 9 AM. Larvae harvested at 4 PM. Packaged and weighed on stage. Same-day, visually undeniable result.
+  </p>
+
+  <!-- Timeline -->
+  <div class="timeline">
+    <div class="tl-line" data-decor></div>
+    <div class="tl-node">
+      <div class="tl-circle">9:00<br>AM</div>
+      <div class="tl-time">9:00 AM</div>
+      <div class="tl-desc">Load 25 kg canteen waste</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-circle">11:00<br>AM</div>
+      <div class="tl-time">11:00 AM</div>
+      <div class="tl-desc">Larvae active in feed tray</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-circle">1:00<br>PM</div>
+      <div class="tl-time">1:00 PM</div>
+      <div class="tl-desc">50% mass reduction visible</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-circle">3:00<br>PM</div>
+      <div class="tl-time">3:00 PM</div>
+      <div class="tl-desc">Prepupal larvae self-harvest</div>
+    </div>
+    <div class="tl-node">
+      <div class="tl-circle">4:00<br>PM</div>
+      <div class="tl-time">4:00 PM</div>
+      <div class="tl-desc">4.5 kg larvae + 6 kg frass weighed</div>
+    </div>
+  </div>
+
+  <!-- Demo output cards -->
+  <div class="demo-cards">
+    <div class="demo-card demo-card-1">
+      <span class="material-icons">science</span>
+      <div>
+        <div class="demo-stat">4.5 KG LARVAE</div>
+        <div class="demo-sub">₹225 wholesale value</div>
+      </div>
+    </div>
+    <div class="demo-card demo-card-2">
+      <span class="material-icons" style="color:#FF9933;">grass</span>
+      <div>
+        <div class="demo-stat">6 KG FRASS</div>
+        <div class="demo-sub">₹180 retail value</div>
+      </div>
+    </div>
+    <div class="demo-card demo-card-3">
+      <span class="material-icons">co2</span>
+      <div>
+        <div class="demo-stat">4.75 KG CO₂-eq AVOIDED</div>
+        <div class="demo-sub">Carbon-negative</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span class="brand">PRAKRITIBIN · DELHI GOV</span>
+    <span class="page-chip">06 / 12</span>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+  <ul>
+    <li>Invite Minister to load waste at 9 AM; return at 4 PM.</li>
+    <li>Same-day visible result — no lab, no waiting.</li>
+    <li>Numbers are pre-weighed and audited on stage.</li>
+    <li>Output values pegged to wholesale and retail rates.</li>
+  </ul>
+</aside>
+</body>
+</html>

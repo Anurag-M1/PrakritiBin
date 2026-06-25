@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PrakritiBin — Cover</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  .cover {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: #FFFFFF; display: flex; flex-direction: column;
+  }
+  .band-saffron { background: #FF9933; }
+  .band-navy    { background: #000080; }
+  .chakra-wrap { width: 36px; height: 36px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="cover">
+  <!-- TOP SAFFRON BAND (40% = 288px) -->
+  <div class="band-saffron relative" style="height: 288px;">
+    <p style="position:absolute; top:28px; left:0; right:0; text-align:center;
+              color:#000080; font-size:12px; font-weight:700; letter-spacing:0.2em; font-family:'Inter',sans-serif;">
+      GOVERNMENT OF NCT OF DELHI · CABINET SUBMISSION
+    </p>
+    <p style="position:absolute; top:54px; left:0; right:0; text-align:center;
+              color:#000080; font-size:14px; font-weight:400; font-family:'Inter',sans-serif;">
+      Waste Management Innovation Challenge 2026
+    </p>
+  </div>
+
+  <!-- MIDDLE WHITE BAND (20% = 144px) -->
+  <div class="bg-white flex items-center justify-center" style="height: 144px;">
+    <div class="flex items-center" style="gap: 22px;">
+      <!-- Ashoka Chakra: 32px navy circle, 1.5px navy border, 24 spokes -->
+      <div class="chakra-wrap" aria-hidden="true" data-decor>
+        <svg viewBox="0 0 36 36" width="36" height="36">
+          <circle cx="18" cy="18" r="15.5" fill="none" stroke="#000080" stroke-width="1.5"/>
+          <!-- 24 spokes at 15° intervals, length from inner hub to rim -->
+          <g stroke="#000080" stroke-width="1" stroke-linecap="butt">
+            <!-- Hub -->
+            <circle cx="18" cy="18" r="2.2" fill="#000080" stroke="none"/>
+            <!-- 24 spokes -->
+            <line x1="18" y1="18" x2="18" y2="3"/>
+            <line x1="18" y1="18" x2="21.86" y2="3.48" transform="rotate(0 18 18)"/>
+            <!-- Generate 24 spokes via rotated groups -->
+            <g transform="rotate(15 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(30 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(45 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(60 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(75 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(90 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(105 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(120 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(135 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(150 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(165 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(180 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(195 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(210 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(225 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(240 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(255 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(270 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(285 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(300 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(315 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(330 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+            <g transform="rotate(345 18 18)"><line x1="18" y1="18" x2="18" y2="3"/></g>
+          </g>
+        </svg>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif; font-weight:900; font-size:72px;
+                 color:#000080; letter-spacing:0.04em; line-height:1;">
+        PRAKRITIBIN
+      </h1>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVY BAND (40% = 288px) -->
+  <div class="band-navy relative flex flex-col items-center justify-center" style="height: 288px;">
+    <!-- Subtitle sits at top of navy band, in saffron -->
+    <p style="color:#FF9933; font-size:24px; font-weight:700; font-family:'Inter',sans-serif;
+              text-align:center; margin-top: 8px;">
+      Decentralized Black Soldier Fly Bioconversion Pod
+    </p>
+    <p style="color:#FFF8F0; font-size:14px; font-style:italic; font-family:'Inter',sans-serif;
+              text-align:center; margin-top: 10px; opacity:0.92;">
+      Converting 4,400 TPD of Delhi's food waste into protein feed and organic fertilizer
+    </p>
+
+    <!-- Spacer -->
+    <div style="height: 40px;"></div>
+
+    <p style="color:#FFFFFF; font-size:16px; font-weight:700; text-align:center; font-family:'Inter',sans-serif;">
+      Cabinet Review Document · June 2026
+    </p>
+    <p style="color:#FFFFFF; font-size:12px; font-weight:400; text-align:center; font-family:'Inter',sans-serif;
+              margin-top:6px; opacity:0.85;">
+      Volume II · Cabinet Presentation Deck · 12 Slides
+    </p>
+
+    <!-- Bottom prepared-for line, saffron 11px bold -->
+    <p style="position:absolute; bottom:18px; left:0; right:0; text-align:center;
+              color:#FF9933; font-size:11px; font-weight:700; letter-spacing:0.12em; font-family:'Inter',sans-serif;">
+      PREPARED FOR: Department of Environment, Forest &amp; Wildlife · GNCTD
+    </p>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+  <ul>
+    <li>Greet Cabinet; thank Chair for the slot.</li>
+    <li>Frame: Delhi's food-waste crisis and our decentralised answer.</li>
+    <li>Set expectation: 12 slides, 8 minutes, decision at end.</li>
+  </ul>
+</aside>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PrakritiBin — Introducing</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="global.css">
+<style>
+  .hero-grid { display: grid; grid-template-columns: 60fr 40fr; gap: 28px; margin-top: 20px; }
+
+  /* Diagram */
+  .arch-card {
+    border: 1px solid #000080;
+    border-radius: 10px;
+    padding: 16px;
+    background: #FFFFFF;
+  }
+  .arch-title {
+    font-size: 11px; font-weight: 800; color: #000080;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 12px; text-align: center;
+  }
+  .zone-stack { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .zone {
+    padding: 11px 16px;
+    border-radius: 6px;
+    display: grid; grid-template-columns: 88px 1fr;
+    align-items: center; gap: 12px;
+    min-height: 64px;
+  }
+  .zone-label {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 17px;
+    line-height: 1.1;
+  }
+  .zone-tag {
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 3px; opacity: 0.85;
+  }
+  .zone-desc { font-size: 12px; line-height: 1.4; }
+  .connector {
+    width: 2px; height: 14px; background: #FF9933;
+    margin: 0 auto;
+  }
+  .zone-1 { background: #FF9933; color: #000080; }
+  .zone-2 { background: #FFF8F0; color: #000080; border: 1px solid #000080; }
+  .zone-3 { background: #FFF8F0; color: #000080; border: 1px solid #000080; }
+  .zone-4 { background: #000080; color: #FFFFFF; }
+  .arch-foot {
+    text-align: center;
+    font-size: 11px; color: #5C5C7A;
+    margin-top: 12px; font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  /* Feature cards */
+  .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .feat-card {
+    background: #FFFFFF; border: 1px solid #000080;
+    border-top: 3px solid #FF9933;
+    padding: 16px 14px; border-radius: 6px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .feat-card .material-icons {
+    color: #FF9933; font-size: 28px;
+  }
+  .feat-title {
+    font-size: 14px; font-weight: 800; color: #000080;
+  }
+  .feat-desc { font-size: 11.5px; color: #5C5C7A; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="slide-bar-top" data-decor></div>
+
+  <div class="kicker">INTRODUCING PRAKRITIBIN · 05</div>
+  <h1 style="font-family:'Playfair Display',serif; font-weight:900; font-size:38px;
+             line-height:1.12; color:#000080; max-width:1140px; letter-spacing:-0.015em;">
+    A 4×4×6 ft pod that turns 100 kg of food waste into 18 kg of larvae + 25 kg of frass — every day.
+  </h1>
+  <p style="font-size:16px; line-height:1.5; color:#5C5C7A; margin-top:10px; max-width:1140px;">
+    Black Soldier Fly (<em>Hermetia illucens</em>) bioconversion, scaled to Delhi markets, schools, and residential colonies.
+  </p>
+
+  <div class="hero-grid">
+    <!-- LEFT: 4-zone architecture -->
+    <div class="arch-card">
+      <div class="arch-title">4-Zone Pod Architecture</div>
+      <div class="zone-stack">
+        <div class="zone zone-1">
+          <div>
+            <div class="zone-tag">Zone 1</div>
+            <div class="zone-label">Feed Tray</div>
+          </div>
+          <div class="zone-desc">Receives 100 kg/day shredded food waste</div>
+        </div>
+        <div class="connector" data-decor></div>
+        <div class="zone zone-2">
+          <div>
+            <div class="zone-tag">Zone 2</div>
+            <div class="zone-label">Nursery Chamber</div>
+          </div>
+          <div class="zone-desc">Self-sustaining larvae colony</div>
+        </div>
+        <div class="connector" data-decor></div>
+        <div class="zone zone-3">
+          <div>
+            <div class="zone-tag">Zone 3</div>
+            <div class="zone-label">Migration Ramp</div>
+          </div>
+          <div class="zone-desc">30° self-harvest ramp</div>
+        </div>
+        <div class="connector" data-decor></div>
+        <div class="zone zone-4">
+          <div>
+            <div class="zone-tag" style="color:#FF9933;">Zone 4</div>
+            <div class="zone-label">Frass Drawer</div>
+          </div>
+          <div class="zone-desc">25 kg/day premium organic fertilizer</div>
+        </div>
+      </div>
+      <div class="arch-foot">24-hour conversion cycle · solar-powered · zero methane</div>
+    </div>
+
+    <!-- RIGHT: 2x2 feature cards -->
+    <div class="feat-grid">
+      <div class="feat-card">
+        <span class="material-icons">autorenew</span>
+        <div class="feat-title">24-Hour Cycle</div>
+        <div class="feat-desc">Visible mass reduction in 24 hrs</div>
+      </div>
+      <div class="feat-card">
+        <span class="material-icons">eco</span>
+        <div class="feat-title">Self-Sustaining</div>
+        <div class="feat-desc">Colony perpetuates indefinitely</div>
+      </div>
+      <div class="feat-card">
+        <span class="material-icons">currency_rupee</span>
+        <div class="feat-title">Dual Revenue</div>
+        <div class="feat-desc">Larvae ₹900/day + Frass ₹750/day</div>
+      </div>
+      <div class="feat-card">
+        <span class="material-icons">co2</span>
+        <div class="feat-title">Carbon-Negative</div>
+        <div class="feat-desc">0.19 kg CO₂-eq avoided per kg waste</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-footer">
+    <span class="brand">PRAKRITIBIN · DELHI GOV</span>
+    <span class="page-chip">05 / 12</span>
+  </div>
+</div>
+
+<aside data-notes class="hidden">
+  <ul>
+    <li>Pod = 4×4×6 ft; fits a single parking slot.</li>
+    <li>100 kg waste daily → 18 kg larvae + 25 kg frass.</li>
+    <li>4-zone architecture is self-harvesting; no manual larva separation.</li>
+    <li>Solar-powered; zero methane — fully aerobic process.</li>
+  </ul>
+</aside>
+</body>
+</html>

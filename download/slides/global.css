@@ -1,0 +1,240 @@
+/* ════════════════════════════════════════════════════════════════
+   PrakritiBin Cabinet Deck — Global Stylesheet
+   Delhi Government Official Palette: Saffron + Navy + White
+   ════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  /* Palette */
+  --bg: #FFFFFF;
+  --bg-cream: #FFF8F0;
+  --bg-navy-dark: #0A0A4A;
+  --primary: #000080;          /* India navy */
+  --accent: #FF9933;           /* India saffron */
+  --accent-deep: #E67E22;
+  --green: #138808;            /* India green */
+  --text: #1A1A2E;
+  --text-muted: #5C5C7A;
+  --border: #D8D8E5;
+  --card: #F8F8FC;
+
+  /* Typography tokens */
+  --font-heading: 'Playfair Display', 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-num: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Type scale */
+  --fs-display: 64px;
+  --fs-h1: 44px;
+  --fs-h2: 32px;
+  --fs-h3: 22px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --fs-micro: 11px;
+  --fs-stat: 56px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Slide canvas */
+.slide {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  padding: 56px 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top accent bar — saffron strip */
+.slide-bar-top {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* Footer */
+.slide-footer {
+  position: absolute;
+  bottom: 18px; left: 72px; right: 72px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.slide-footer .brand {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Page chip */
+.page-chip {
+  background: var(--primary);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Eyebrow / kicker */
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 12px;
+}
+
+/* Headings */
+.title-display {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: var(--fs-display);
+  line-height: 1.05;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+
+.title-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-h1);
+  line-height: 1.1;
+  color: var(--primary);
+  letter-spacing: -0.015em;
+}
+
+.title-h2 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.title-h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-h3);
+  color: var(--primary);
+}
+
+/* Body text */
+.body-text {
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.body-small {
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Stat block */
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.stat-num {
+  font-family: var(--font-num);
+  font-weight: 900;
+  font-size: var(--fs-stat);
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.03em;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Card surface */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.card-accent {
+  border-left: 4px solid var(--accent);
+}
+
+/* Pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-cream);
+  border: 1px solid var(--accent);
+  color: var(--primary);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Chakra accent (decorative) */
+.chakra {
+  width: 28px; height: 28px;
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  position: relative;
+  display: inline-block;
+}
+
+/* Utility */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.flex-row { display: flex; gap: 16px; }
+.flex-col { display: flex; flex-direction: column; gap: 12px; }
+
+.text-accent { color: var(--accent); }
+.text-primary { color: var(--primary); }
+.text-muted { color: var(--text-muted); }
+.text-white { color: #fff; }
+.bg-navy { background: var(--primary); color: #fff; }
+.bg-cream { background: var(--bg-cream); }
+.bg-saffron { background: var(--accent); color: #fff; }
+
+.font-mono { font-family: var(--font-mono); }
+.font-heading { font-family: var(--font-heading); }
+
+/* Hidden speaker notes */
+.hidden { display: none; }
+[data-notes] { display: none; }
+
+/* Material icons sizing */
+.material-icons.sm { font-size: 18px; }
+.material-icons.md { font-size: 24px; }
+.material-icons.lg { font-size: 36px; }
+.material-icons.xl { font-size: 56px; }

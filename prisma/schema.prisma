@@ -1,0 +1,100 @@
+// Prisma schema for PrakritiBin Delhi Government Portal
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Pod {
+  id              String   @id @default(cuid())
+  podCode         String   @unique                // e.g. PB-DEL-001
+  siteName        String                          // e.g. "Connaught Place Market"
+  siteType        String                          // school | market | residential | commercial | public | municipal
+  ward            String                          // e.g. "76-N"
+  district        String                          // e.g. "Central"
+  capacityKgDay   Int                             // 100 typical
+  installedDate   DateTime @default(now())
+  status          String   @default("active")     // active | idle | maintenance | decommissioned
+  operatorName    String?
+  operatorPhone   String?
+  lat             Float?
+  lng             Float?
+  // Aggregates
+  totalWasteKg    Float    @default(0)
+  totalLarvaeKg   Float    @default(0)
+  totalFrassKg    Float    @default(0)
+  totalCo2Avoided Float    @default(0)
+  totalRevenueInr Float    @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  dailyLogs       DailyLog[]
+
+  @@index([siteType])
+  @@index([ward])
+  @@index([status])
+}
+
+model DailyLog {
+  id              String   @id @default(cuid())
+  podId           String
+  pod             Pod      @relation(fields: [podId], references: [id], onDelete: Cascade)
+  date            DateTime
+  wasteInputKg    Float
+  larvaeHarvestedKg Float
+  frassCollectedKg Float
+  revenueInr      Float
+  co2AvoidedKg    Float
+  operatorNotes   String?
+  createdAt       DateTime @default(now())
+
+  @@index([podId, date])
+}
+
+model Pilot {
+  id              String   @id @default(cuid())
+  pilotCode       String   @unique                // e.g. PILOT-3WARD
+  name            String
+  startDate       DateTime
+  endDate         DateTime?
+  status          String   @default("planned")    // planned | active | completed | cancelled
+  budgetInr       Int
+  spentInr        Int      @default(0)
+  wardCount       Int
+  podCount        Int
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Tender {
+  id              String   @id @default(cuid())
+  tenderCode      String   @unique
+  title           String
+  description     String
+  podCount        Int
+  valueInr        Int
+  status          String   @default("draft")      // draft | published | awarded | closed
+  publishDate     DateTime?
+  closeDate       DateTime?
+  awardee         String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model ImpactReport {
+  id              String   @id @default(cuid())
+  reportCode      String   @unique
+  period          String                          // e.g. "2026-Q3" or "2026-Aug"
+  totalPods       Int
+  totalWasteKg    Float
+  totalLarvaeKg   Float
+  totalFrassKg    Float
+  totalCo2Avoided Float
+  totalRevenueInr Float
+  totalSavingsInr Float
+  generatedAt     DateTime @default(now())
+  notes           String?
+}
