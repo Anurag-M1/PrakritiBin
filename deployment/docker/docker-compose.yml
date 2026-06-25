@@ -1,0 +1,119 @@
+# ─── PrakritiBin Portal — Docker Compose ─────────────────────────
+# Production-grade VPS deployment for Delhi Government portal.
+#
+# Services:
+#   db          PostgreSQL 16 with persistent volume
+#   backend     FastAPI (uvicorn) — 4 workers
+#   frontend    Next.js 16 standalone build — served by node server
+#   nginx       Reverse proxy + TLS termination + static caching
+#   certbot     Automatic Let's Encrypt certificate renewal
+#
+# Usage:
+#   1. Copy .env.example to .env and set secrets
+#   2. docker compose up -d
+#   3. Initial DB: docker compose exec db psql -U prakritibin -d prakritibin -f /docker-entrypoint-initdb.d/schema.sql
+#
+# VPS requirements: 2 vCPU, 4 GB RAM, 40 GB SSD, Ubuntu 22.04+
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: prakritibin_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-prakritibin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prakritibin}
+      POSTGRES_DB: ${POSTGRES_DB:-prakritibin}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"   # Only accessible from localhost
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-prakritibin} -d ${POSTGRES_DB:-prakritibin}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - prakritibin_net
+
+  backend:
+    build: ./backend
+    container_name: prakritibin_backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-prakritibin}:${POSTGRES_PASSWORD:-prakritibin}@db:5432/${POSTGRES_DB:-prakritibin}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    networks:
+      - prakritibin_net
+
+  frontend:
+    build: ./frontend
+    container_name: prakritibin_frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: http://backend:8000
+      NODE_ENV: production
+      PORT: 3000
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - prakritibin_net
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: prakritibin_nginx
+    restart: unless-stopped
+    depends_on:
+      - frontend
+      - backend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - certbot_www:/var/www/certbot:ro
+      - certbot_conf:/etc/letsencrypt:ro
+    networks:
+      - prakritibin_net
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: prakritibin_certbot
+    restart: unless-stopped
+    volumes:
+      - certbot_www:/var/www/certbot
+      - certbot_conf:/etc/letsencrypt
+    entrypoint: /bin/sh -c "trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;"
+    networks:
+      - prakritibin_net
+
+volumes:
+  postgres_data:
+    driver: local
+  certbot_www:
+  certbot_conf:
+
+networks:
+  prakritibin_net:
+    driver: bridge
